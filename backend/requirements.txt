@@ -1,0 +1,28 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# LangChain ecosystem
+langchain==0.3.14
+langchain-community==0.3.14
+langchain-core==0.3.29
+langchain-groq==0.2.3
+langchain-huggingface==0.1.2
+langchain-qdrant==0.2.0
+langgraph==0.2.60
+
+# Document processing
+pypdf==5.1.0
+
+# Vector store
+qdrant-client==1.12.1
+
+# Embeddings
+sentence-transformers==3.3.1
+torch==2.5.1
+transformers==4.47.1
+
+# Utilities
+python-dotenv==1.0.1

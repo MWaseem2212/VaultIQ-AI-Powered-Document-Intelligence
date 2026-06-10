@@ -1,0 +1,73 @@
+services:
+
+  # ── Qdrant: self-hosted vector database ─────────────────────────────────────
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: vaultiq-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    networks:
+      - vaultiq-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:6333/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── FastAPI Backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vaultiq-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      SQLITE_DB_PATH: /app/data/memory.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/data
+    networks:
+      - vaultiq-net
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/api/v1/health || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 60s   # embedding model load takes ~30s
+
+  # ── Streamlit Frontend ────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vaultiq-frontend
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://backend:8000/api/v1
+    ports:
+      - "8501:8501"
+    networks:
+      - vaultiq-net
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  qdrant_storage:
+  sqlite_data:
+
+networks:
+  vaultiq-net:
+    driver: bridge
