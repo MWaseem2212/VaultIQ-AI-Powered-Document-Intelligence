@@ -32,9 +32,9 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"Qdrant not reachable at startup: {e}. Will retry on first request.")
 
-    logger.info("VaultIQ backend ready.")
+    logger.info("DocuMind AI backend ready.")
     yield
-    logger.info("VaultIQ backend shutting down.")
+    logger.info("DocuMind AI backend shutting down.")
 
 
 app = FastAPI(

@@ -1,6 +1,6 @@
-# 🔐 VaultIQ — AI-Powered Document Intelligence
+# 🔐 DocuMind AI — AI-Powered Document Intelligence
 
-VaultIQ is a production-grade **Retrieval-Augmented Generation (RAG)** system that lets you chat with your PDF documents using natural language. Built with **FastAPI**, **LangChain**, **Qdrant**, and **Streamlit**.
+DocuMind AI is a production-grade **Retrieval-Augmented Generation (RAG)** system that lets you chat with your PDF documents using natural language. Built with **FastAPI**, **LangChain**, **Qdrant**, and **Streamlit**.
 
 ---
 
@@ -62,7 +62,7 @@ FastAPI /chat (SSE stream)    │
 ## 📁 Project Structure
 
 ```
-VaultIQ/
+DocuMind-AI/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
@@ -127,8 +127,8 @@ data: [ERROR] ...\n\n     ← only on failure
 
 ```bash
 # 1. Clone repo
-git clone https://github.com/YOUR_USERNAME/vaultiq.git
-cd vaultiq
+git clone https://github.com/YOUR_USERNAME/documind-ai.git
+cd documind-ai
 
 # 2. Create .env from template
 cp .env.example .env

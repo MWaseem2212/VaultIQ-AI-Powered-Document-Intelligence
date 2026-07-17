@@ -4,7 +4,7 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
     # App
-    APP_NAME: str = "VaultIQ"
+    APP_NAME: str = "DocuMind AI"
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = False
 
@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     # Qdrant (self-hosted Docker)
     QDRANT_HOST: str = "qdrant"
     QDRANT_PORT: int = 6333
-    QDRANT_COLLECTION: str = "vaultiq_docs"
+    QDRANT_COLLECTION: str = "documind_ai_docs"
 
     # SQLite memory path (LangGraph)
     SQLITE_DB_PATH: str = "/app/data/memory.db"

@@ -3,7 +3,7 @@ services:
   # ── Qdrant: self-hosted vector database ─────────────────────────────────────
   qdrant:
     image: qdrant/qdrant:v1.12.4
-    container_name: vaultiq-qdrant
+    container_name: documind-ai-qdrant
     restart: unless-stopped
     ports:
       - "6333:6333"   # REST API
@@ -11,7 +11,7 @@ services:
     volumes:
       - qdrant_storage:/qdrant/storage
     networks:
-      - vaultiq-net
+      - documind-ai-net
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:6333/healthz || exit 1"]
       interval: 15s
@@ -24,7 +24,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: vaultiq-backend
+    container_name: documind-ai-backend
     restart: unless-stopped
     env_file: .env
     environment:
@@ -36,7 +36,7 @@ services:
     volumes:
       - sqlite_data:/app/data
     networks:
-      - vaultiq-net
+      - documind-ai-net
     depends_on:
       qdrant:
         condition: service_healthy
@@ -52,14 +52,14 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: vaultiq-frontend
+    container_name: documind-ai-frontend
     restart: unless-stopped
     environment:
       API_BASE_URL: http://backend:8000/api/v1
     ports:
       - "8501:8501"
     networks:
-      - vaultiq-net
+      - documind-ai-net
     depends_on:
       backend:
         condition: service_healthy
@@ -69,5 +69,5 @@ volumes:
   sqlite_data:
 
 networks:
-  vaultiq-net:
+  documind-ai-net:
     driver: bridge

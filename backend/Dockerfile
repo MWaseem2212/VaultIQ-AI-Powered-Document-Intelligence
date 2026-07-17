@@ -28,8 +28,8 @@ COPY app/ ./app/
 RUN mkdir -p /app/data
 
 # Non-root user for security
-RUN useradd -m -u 1000 vaultiq && chown -R vaultiq:vaultiq /app
-USER vaultiq
+RUN useradd -m -u 1000 documind && chown -R documind:documind /app
+USER documind
 
 EXPOSE 8000
 
