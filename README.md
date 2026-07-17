@@ -164,5 +164,7 @@ docker-compose up --build
 ## 👤 Author
 
 **Waseem** — AI/Generative AI Engineer  
+<<<<<<< HEAD
 GitHub: [@waseem-dev2212](https://github.com/waseem-dev2212)  
 Email: waseem.dev2212@gmail.com
+=======
